@@ -132,6 +132,24 @@ services:
     networks:
       - development
 
+  vault:
+    container_name: vault
+    image: hashicorp/vault:2.2.3
+    restart: unless-stopped
+    command: server
+    cap_add:
+      - IPC_LOCK
+    environment:
+      # used by the vault CLI inside the container (docker exec)
+      - VAULT_ADDR=http://127.0.0.1:8200
+    ports:
+      - "8200:8200"
+    volumes:
+      - vault-data:/vault/file
+      - ./vault/config.hcl:/vault/config/config.hcl:ro
+    networks:
+      - development
+
   mailpit:
     image: axllent/mailpit:v1.31
     container_name: mailpit
@@ -271,6 +289,7 @@ volumes:
   redisinsight-data:
   clickhouse-data:
   mailpit-data:
+  vault-data:
   kafka-data:
   grafana-data:
   prometheus-data:
