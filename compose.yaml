@@ -275,6 +275,19 @@ services:
     networks:
       - development
 
+  # portainer:
+  #   container_name: portainer
+  #   image: portainer/portainer-ce:2.45.6
+  #   restart: always
+  #   ports:
+  #     - "9002:9000" # web UI (HTTP)
+  #     - "8000:8000" # Edge agents on other machines
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #     - portainer-data:/data
+  #   networks:
+  #     - development
+
 networks:
   development:
     name: development
@@ -295,3 +308,4 @@ volumes:
   prometheus-data:
   loki-data:
   tempo-data:
+  # portainer-data:
